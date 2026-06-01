@@ -1,0 +1,35 @@
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body { font-family: system-ui, sans-serif; background: #0d1b2a; color: #e0e1dd; padding: 24px; }
+
+header { display: flex; justify-content: space-between; align-items: center; margin-bottom: 24px; flex-wrap: wrap; gap: 14px; }
+header h1 { font-size: 1.6rem; }
+
+.add { display: flex; gap: 8px; }
+.add input { padding: 10px; border: none; border-radius: 8px; width: 240px; }
+.add button { padding: 10px 16px; border: none; border-radius: 8px; background: #4895ef; color: #fff; cursor: pointer; }
+
+/* the three columns */
+.board { display: grid; grid-template-columns: repeat(3, 1fr); gap: 18px; }
+.column { background: #1b263b; border-radius: 12px; padding: 16px; min-height: 400px; }
+.column h2 { font-size: 1rem; margin-bottom: 14px; color: #778da9; text-transform: uppercase; letter-spacing: 1px; }
+
+.cards { min-height: 300px; display: flex; flex-direction: column; gap: 10px; }
+
+/* a draggable card */
+.card {
+  background: #415a77;
+  padding: 14px;
+  border-radius: 8px;
+  cursor: grab;
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+}
+.card:active { cursor: grabbing; }
+.card.dragging { opacity: 0.4; }
+.card .x { color: #e0e1dd; cursor: pointer; opacity: 0.5; }
+.card .x:hover { opacity: 1; }
+
+/* highlight a column while dragging over it */
+.column.over { outline: 2px dashed #4895ef; }
